@@ -5,12 +5,13 @@
 #set -e
 
 homedir="/home/ubuntu/node2"
-domain="www.vetrisoft.in"
+domain="vetrisoft.in"
 renewdir="/home/ubuntu/LetsRenew"
-path2c="/home/ubuntu/node2/"
+path2c="/home/ubuntu/node2/public"
 globalk="0"
 
-origin_file="${homedir}/app.js.bkp2.certrenewalfile"
+origin_file="${homedir}/neworiginal.js"
+#origin_file="${homedir}/app.js.bkp2.certrenewalfile"
 https_file="${homedir}/app.js.https"
 
 #This method is to stop the running app which has https forwards and then load the plain http app version
@@ -253,10 +254,11 @@ fi
       echo "the app is running $s8 pls chk..."
       sleep 120s 
       `:> ./certrenew-output.txt`
-      #s9=`sudo certbot  certonly --webroot -w ${path2c} -d ${domain} -vvv >> ./certrenew-output.txt`
+      s9=`sudo certbot  certonly --webroot -w ${path2c} -d ${domain} -vvv >> ./certrenew-output.txt`
       #s9=`sudo certbot certonly --webroot -w ${path2c} --dry-run -d ${domain} >> ./certrenew-output.txt`
       #sudo certbot certonly --webroot-path /home/ubuntu/node2/public -vvv -d vetrisoft.in
-      sudo certbot certonly --webroot -w /home/ubuntu/node2/public --dry-run -vvv -d vetrisoft.in
+      #this works for dry run uncomment it to test it
+      #sudo certbot certonly --webroot -w /home/ubuntu/node2/public --dry-run -vvv -d vetrisoft.in
       sleep 120s 
       s9s="$?"
 
