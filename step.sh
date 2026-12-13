@@ -221,8 +221,8 @@ fi
 #appkill file3.txt app
 
 
-if [ ! -z "${homedir}/app.js.${filext}" ]
-then
+#if [ ! -z "${homedir}/app.js.${filext}" ]
+#then
   echo "The default certificate app is copied to namesake app.js"
   s6=`cp ${origin_file} ${homedir}/app.js`
   s6s="$?" 
@@ -254,9 +254,9 @@ then
       sleep 120s 
       `:> ./certrenew-output.txt`
       #s9=`sudo certbot  certonly --webroot -w ${path2c} -d ${domain} -vvv >> ./certrenew-output.txt`
-      s9=`sudo certbot certonly --webroot -w ${path2c} --dry-run -d ${domain} >> ./certrenew-output.txt`
+      #s9=`sudo certbot certonly --webroot -w ${path2c} --dry-run -d ${domain} >> ./certrenew-output.txt`
       #sudo certbot certonly --webroot-path /home/ubuntu/node2/public -vvv -d vetrisoft.in
-      #sudo certbot certonly --webroot-path /home/ubuntu/node2/public --dry-run -vvv -d vetrisoft.in
+      sudo certbot certonly --webroot -w /home/ubuntu/node2/public --dry-run -vvv -d vetrisoft.in
       sleep 120s 
       s9s="$?"
 
@@ -273,7 +273,7 @@ then
 
 fi
 
-fi
+#fi
 }
 
 #Now if the certiface renewal is success then lets swap back the http app.js with our already saved https namesake app

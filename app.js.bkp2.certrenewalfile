@@ -1,0 +1,120 @@
+var createError = require('http-errors');
+var http = require('http');
+var express = require('express');
+var path = require('path');
+var cookieParser = require('cookie-parser');
+var logger = require('morgan');
+var bodyParser = require('body-parser');
+var https = require('https');
+var fs = require('fs');
+var indexRouter = require('./routes/index');
+// view engine setup
+var scrt = require('./routes/scrt');
+var reveal = require('./routes/reveal');
+
+var app = express();
+
+app.set('views', path.join(__dirname, './views'));
+app.set('view engine', 'pug');
+
+app.locals.basedir = app.get('views');
+
+
+app.use('*', ensure);
+//app.use('*');
+app.use('/', indexRouter);
+
+app.use(logger('dev'));
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+app.use(cookieParser());
+app.use('/scrt', scrt);
+app.use('/reveal',reveal);
+
+
+var options={
+key: fs.readFileSync('/etc/letsencrypt/live/vetrisoft.in/privkey.pem'),
+cert: fs.readFileSync('/etc/letsencrypt/live/vetrisoft.in/cert.pem'),
+ca: fs.readFileSync('/etc/letsencrypt/live/vetrisoft.in/chain.pem')
+};
+
+
+
+function ensure(req, res, next){
+
+  console.log("the hosname is " + req.hostname);
+  console.log("the hos url is " + req.url);
+  console.log("the header is " + req.headers);
+  let ws1 = req.hostname
+  console.log("The ws1 is " + ws1)
+  console.log("the resis" + req.secure)
+//  console.log(
+//  if (req.secure){
+    // OK, continue
+//    if(ws1.match(/^www\..*/i)){
+//    console.log("Inside first match");
+//    let new2 = "https://" + "vetrisoft.in" + req.url
+//    console.log("the new2 is " + new2)
+//    return res.redirect(301,new2); // express 4.x
+ //   };
+  // handle port numbers if you need non defaults
+  // res.redirect('https://' + req.host + req.url); // express 3.x
+ //  } else {
+//    if(ws1.match(/^www\..*/i)){
+//    console.log("Inside 2 match");
+//    return res.redirect(301,'http://' + 'vetrisoft.in' + req.url); // express 4.x
+ //   } else {
+ //    console.log("inside last else"); 
+ //    res.setHeader("Content-Type", "text/html");
+ //    return res.redirect('http://' + req.hostname + req.url); // express 4.x
+ //   };
+ // };
+ next();
+}
+
+//app.use(ensure)
+// app use for the public library
+app.use(express.static('./public', {dotfiles:'allow'}));
+app.use(express.static('./', {dotfiles:'allow'} ));
+app.use(express.static('./views', {dotfiles:'allow'} ));
+app.use(express.static('./routes', {dotfiles:'allow'} ));
+
+
+app.use(function(req, res, next) {
+  next(createError(404));
+});
+
+//app.use(upload.array());
+
+// error handler
+app.use(function(err, req, res, next) {
+  // set locals, only providing error in development
+  res.locals.message = err.message;
+  res.locals.error = req.app.get('env') === 'development' ? err : {};
+  // render the error page
+  res.status(err.status || 500);
+  res.render('error');
+});
+
+
+app.use('/.well-known/acme-challenge', require('express').static(
+  '/home/ubuntu/node2/public/.well-known/acme-challenge',
+  { dotfiles: 'allow' }
+));
+
+//app.listen(3000, '0.0.0.0');
+//https.createServer(options,app).listen(3000);
+http.createServer(app).listen(8000);
+//http.get('*',function(req,res){  
+//    res.redirect('htts://' + req.hostname + req.url)
+//});
+/*
+*/
+/*
+app.get('/', function (req,res) {
+ res.header('Content-type', 'text/html');
+ return res.end('Hello World!');
+});
+
+*/
+module.exports = app;
